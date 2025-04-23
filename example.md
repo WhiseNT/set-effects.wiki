@@ -29,6 +29,10 @@ SetEvents.registry(event=>{
 
 })
 /**
+ * @type {SetRangeManager_}
+ */
+const SetRangeManager = SetEffects.setRangeManager
+/**
  * Setting the set slots' range.
  * CuriosSlots + ArmorSlots + HandSlots
  */
