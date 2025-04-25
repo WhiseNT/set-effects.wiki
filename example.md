@@ -1,13 +1,22 @@
 >server_scripts
 ```javascript
-//import Shared
+//priority:0
+//import Shared 导入Shared
 /**
  * @type {SetEffects_}
  */
 const SetEffects = ContentPacks.getShared('server','com.whisent.seteffects')
+//get Updater 获取Updater
+const SetEffectsDataUpdater = SetEffects.dataUpdater
+/**
+ * get SetRangeManager,you can use its methods to change the range of set.
+ * @type {SetRangeManager_}
+ */
+const SetRangeManager = SetEffects.setRangeManager
 /**@type {SetEventJS} */
 const SetEvents = SetEffects.setEvents
 let uuid = UUID.fromString('DCB7B9C9-0040-3F8B-30B0-E06A17236678')
+
 SetEvents.registry(event=>{
     event.create(["minecraft:leather_helmet","minecraft:leather_chestplate",
         "minecraft:leather_leggings","minecraft:leather_boots"],"leather_basic")
@@ -29,19 +38,15 @@ SetEvents.registry(event=>{
 
 })
 /**
- * @type {SetRangeManager_}
- */
-const SetRangeManager = SetEffects.setRangeManager
-/**
  * Setting the set slots' range.
  * CuriosSlots + ArmorSlots + HandSlots
  */
 SetRangeManager.all()
-//Add these items to BlackList in "weapon" slots( HandSlots )
-SetRangeManager.addBlackList('minecraft:leather_helmet',"weapon")
-SetRangeManager.addBlackList("minecraft:leather_chestplate","weapon")
-SetRangeManager.addBlackList("minecraft:leather_leggings","weapon")
-SetRangeManager.addBlackList("minecraft:leather_boots","weapon")
+//Add these items to Blacklist in "weapon" slots( HandSlots )
+SetRangeManager.addBlacklist('minecraft:leather_helmet',"weapon")
+SetRangeManager.addBlacklist("minecraft:leather_chestplate","weapon")
+SetRangeManager.addBlacklist("minecraft:leather_leggings","weapon")
+SetRangeManager.addBlacklist("minecraft:leather_boots","weapon")
 /**
  * For the sets had been registered,you can use modification event to edit.
  * getSet method will return a set instance
