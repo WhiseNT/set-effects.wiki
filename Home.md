@@ -1,7 +1,9 @@
 # 前言
 Set Effects是一个带有“实验性质”的Minecraft 模组。
 
-Set Effects作为第一个ContentPack（内容包）模组，是纯粹由KubeJS脚本编写而成，由KubeLoader生成 .jar模组文件 并 加载脚本 的。
+Set Effects作为第一个ContentPack（内容包）模组，是纯粹由KubeJS脚本编写而成
+
+由KubeLoader生成 .jar模组文件 并 加载脚本 的。
 
 如果你对ContentPack感兴趣，请进入：[KubeLoader](https://github.com/WhiseNT/kubeloader) 查看更多内容。
 
